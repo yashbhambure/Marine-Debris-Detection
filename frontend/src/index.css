@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deepOcean: #0B132B;
+  --color-navyBlue: #1C2541;
+  --color-oceanBlue: #3A506B;
+  --color-cyan: #5BC0BE;
+  --color-aqua: #6FFFE9;
+  --color-glassBg: rgba(255, 255, 255, 0.05);
+  --color-glassBorder: rgba(255, 255, 255, 0.1);
+
+  --animate-blob: blob 7s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@layer base {
+  body {
+    @apply bg-deepOcean text-white font-sans antialiased overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+  
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-lg rounded-2xl;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan to-aqua;
+  }
+}
+
+/* Background Animated Elements */
+.bg-animated {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, var(--color-navyBlue) 0%, var(--color-deepOcean) 100%);
+}
+
+.blob {
+  position: absolute;
+  filter: blur(80px);
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.blob-1 {
+  top: -10%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: var(--color-oceanBlue);
+  border-radius: 50%;
+  animation: var(--animate-blob);
+}
+
+.blob-2 {
+  bottom: -10%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: var(--color-navyBlue);
+  border-radius: 50%;
+  animation: var(--animate-blob);
+  animation-delay: 2s;
+}
+
+.blob-3 {
+  top: 40%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  background: var(--color-deepOcean);
+  border-radius: 50%;
+  animation: var(--animate-blob);
+  animation-delay: 4s;
+}
+
+@media print {
+  .btn-print-hide { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .glass-card { background: white !important; border: 1px solid #ddd !important; color: black !important; box-shadow: none !important; break-inside: avoid; }
+  .text-gray-400, .text-gray-300 { color: #555 !important; }
+  .text-white { color: black !important; }
+  nav, footer, .blob, .bg-animated { display: none !important; }
+}

@@ -1,0 +1,9 @@
+Flask
+flask-cors
+opencv-python
+numpy
+werkzeug
+ultralytics
+google-generativeai
+python-dotenv
+pillow
